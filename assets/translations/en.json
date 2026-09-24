@@ -1,0 +1,50 @@
+{
+  "LOGIN": {
+    "title": "Sign in to continue",
+    "userName": "UserName",
+    "password": "Password",
+    "loginBTN": "Login",
+    "developmentNotice": "Development build"
+  },
+  "errors": {
+    "noInternet": "No internet connection",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "timeout": "The connection timed out. Please try again.",
+    "server": "A server error occurred.",
+    "badRequest": "The request could not be completed.",
+    "unknown": "An unexpected error occurred. Please try again.",
+    "noData": "The operation succeeded, but no data was returned by the server."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "arabicOnly": "Enter text in Arabic.",
+    "passwordMinLength": "Password must be at least 6 characters.",
+    "phoneLength": "Phone number must be {length} digits.",
+    "passwordMismatch": "Passwords do not match.",
+    "minimumValue": "Value must be at least {minimum}."
+  },
+  "states": {
+    "empty": "No data available.",
+    "error": "Something went wrong. Please try again.",
+    "noInternet": "No internet connection.",
+    "retry": "Try again"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "page1": {
+      "title": "Welcome",
+      "description": "Everything you need is organized in one simple place."
+    },
+    "page2": {
+      "title": "Work faster",
+      "description": "Use clear tools and simple steps to get things done."
+    },
+    "page3": {
+      "title": "You're ready",
+      "description": "Sign in to start using the app."
+    }
+  }
+}
