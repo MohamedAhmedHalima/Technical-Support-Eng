@@ -38,7 +38,9 @@ class _LangsBottomSheetState extends State<LangsBottomSheet> {
                       color: AppColors.borderColor,
                       width: .3
                   ),
-                    color: CacheHelper.isDark?null:AppColors.white,
+                    color: CacheHelper.isDark
+                        ? AppColors.surfaceDark
+                        : AppColors.backgroundLight,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
@@ -48,7 +50,7 @@ class _LangsBottomSheetState extends State<LangsBottomSheet> {
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w600,
 
-                          color: AppColors.borderColor
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                   ),

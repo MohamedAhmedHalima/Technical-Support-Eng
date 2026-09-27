@@ -124,7 +124,7 @@ class _CustomDropdownState<T> extends State<CustomDropdown<T>> {
                         return ListTile(
                           title: Text(widget.itemLabel(item)),
                           trailing: isSelected
-                              ? const Icon(Icons.check, color: Colors.green)
+                              ? const Icon(Icons.check, color: AppColors.primary)
                               : null,
                           onTap: () {
                             setState(() {

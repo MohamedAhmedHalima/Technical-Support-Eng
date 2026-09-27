@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:environment/shared/widgets/basic_text.dart';
 import 'package:environment/shared/widgets/app_bar.dart';
+import 'package:environment/core/theme/app_colors.dart';
 
 class RegularQuestionsPage extends StatefulWidget {
   final List<QuestionsModel> questionsList;
@@ -66,7 +67,7 @@ class _RegularQuestionsListState extends State<RegularQuestionsList> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
             side: BorderSide(
-              color: Colors.grey.shade300,
+              color: AppColors.border,
               width: 1,
             ),
           ),
@@ -80,14 +81,14 @@ class _RegularQuestionsListState extends State<RegularQuestionsList> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 side: BorderSide(
-                  color: Colors.grey.shade400,
+                  color: AppColors.primary,
                   width: 1,
                 ),
               ),
               collapsedShape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 side: BorderSide(
-                  color: Colors.grey.shade300,
+                  color: AppColors.border,
                   width: 1,
                 ),
               ),

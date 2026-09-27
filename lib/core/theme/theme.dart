@@ -1,4 +1,6 @@
+import 'package:environment/core/storage/cache_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
@@ -6,14 +8,12 @@ import 'app_fonts.dart';
 import 'app_radius.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:environment/core/storage/cache_helper.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
   ThemeCubit() : super(CacheHelper.isDark ? ThemeMode.dark : ThemeMode.light);
 
   void toggleTheme() {
-    bool newTheme = !CacheHelper.isDark;
+    final newTheme = !CacheHelper.isDark;
     CacheHelper.setThem(newTheme);
     emit(newTheme ? ThemeMode.dark : ThemeMode.light);
   }
@@ -21,7 +21,6 @@ class ThemeCubit extends Cubit<ThemeMode> {
 
 class ThemeProvider with ChangeNotifier {
   bool _isDarkTheme = false;
-
   bool get isDarkTheme => _isDarkTheme;
 
   void toggleTheme() {
@@ -31,192 +30,153 @@ class ThemeProvider with ChangeNotifier {
 }
 
 class AppTheme {
-  static InputDecorationTheme _inputDecorationTheme({
-    required Color fillColor,
-    required Color hintColor,
-  }) {
-    OutlineInputBorder border(Color color, {double width = 1}) {
-      return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.medium.r),
-        borderSide: BorderSide(color: color, width: width),
-      );
-    }
+  AppTheme._();
 
-    return InputDecorationTheme(
-      filled: true,
-      fillColor: fillColor,
-      isDense: true,
-      contentPadding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm.w,
-        vertical: 14.h,
+  static ThemeData get lightTheme => _buildTheme(Brightness.light);
+  static ThemeData get darkTheme => _buildTheme(Brightness.dark);
+
+  static ThemeData _buildTheme(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final background = isDark ? AppColors.backgroundDark : AppColors.backgroundLight;
+    final foreground = isDark ? AppColors.foregroundDark : AppColors.foregroundLight;
+    final primary = isDark ? AppColors.primaryDark : AppColors.primaryLight;
+    final onPrimary = isDark ? AppColors.onPrimaryDark : AppColors.onPrimaryLight;
+    final secondary = isDark ? AppColors.secondaryDark : AppColors.secondaryLight;
+    final surface = isDark ? AppColors.cardDark : AppColors.cardLight;
+    final muted = isDark ? AppColors.mutedDark : AppColors.mutedLight;
+    final mutedForeground = isDark ? AppColors.onMutedDark : AppColors.onMutedLight;
+    final accent = isDark ? AppColors.accentDark : AppColors.accentLight;
+    final onAccent = isDark ? AppColors.onAccentDark : AppColors.onAccentLight;
+    final border = isDark ? AppColors.borderDark : AppColors.borderLight;
+    final input = isDark ? AppColors.inputDark : AppColors.borderLight;
+    final error = isDark ? AppColors.destructiveDark : AppColors.destructiveLight;
+
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: primary,
+      onPrimary: onPrimary,
+      primaryContainer: accent,
+      onPrimaryContainer: onAccent,
+      secondary: secondary,
+      onSecondary: isDark ? AppColors.onSecondaryDark : AppColors.onSecondaryLight,
+      secondaryContainer: muted,
+      onSecondaryContainer: foreground,
+      tertiary: isDark ? AppColors.warmDark : AppColors.warmLight,
+      onTertiary: foreground,
+      error: error,
+      onError: AppColors.onPrimaryLight,
+      surface: surface,
+      onSurface: foreground,
+      outline: border,
+      outlineVariant: input,
+      shadow: foreground.withValues(alpha: 0.07),
+      scrim: AppColors.backgroundDark.withValues(alpha: 0.45),
+      inverseSurface: foreground,
+      onInverseSurface: background,
+      inversePrimary: isDark ? AppColors.primaryLight : AppColors.primaryDark,
+    );
+
+    OutlineInputBorder inputBorder(Color color, {double width = 1}) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium.r),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      fontFamily: AppFonts.family,
+      colorScheme: scheme,
+      textTheme: isDark ? AppTypography.darkTextTheme : AppTypography.lightTextTheme,
+      scaffoldBackgroundColor: background,
+      canvasColor: background,
+      primaryColor: primary,
+      disabledColor: mutedForeground.withValues(alpha: 0.45),
+      dividerColor: border,
+      splashColor: accent.withValues(alpha: 0.35),
+      highlightColor: accent.withValues(alpha: 0.18),
+      cardColor: surface,
+      cardTheme: CardThemeData(
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shadowColor: foreground.withValues(alpha: 0.07),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.large.r),
+          side: BorderSide(color: border),
+        ),
       ),
-      hintStyle: TextStyle(
-        fontSize: 14.sp,
-        fontWeight: FontWeight.w400,
-        color: hintColor,
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: foreground,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: foreground),
+        titleTextStyle: TextStyle(
+          fontFamily: AppFonts.family,
+          color: foreground,
+          fontSize: 18.sp,
+          fontWeight: FontWeight.w600,
+        ),
       ),
-      prefixIconColor: hintColor,
-      suffixIconColor: hintColor,
-      enabledBorder: border(AppColors.border),
-      focusedBorder: border(AppColors.primary, width: 2),
-      errorBorder: border(AppColors.error),
-      focusedErrorBorder: border(AppColors.error, width: 2),
-      disabledBorder: border(AppColors.border),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: surface,
+        selectedItemColor: primary,
+        unselectedItemColor: mutedForeground,
+        selectedIconTheme: IconThemeData(color: primary),
+        unselectedIconTheme: IconThemeData(color: mutedForeground),
+        elevation: 0,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          minimumSize: Size(0, 48.h),
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          disabledBackgroundColor: muted,
+          disabledForegroundColor: mutedForeground,
+          elevation: 0,
+          shadowColor: Colors.transparent,
+          textStyle: TextStyle(fontFamily: AppFonts.family, fontSize: 14.sp, fontWeight: FontWeight.w600),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium.r)),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: isDark ? AppColors.surfaceStrongDark : AppColors.surfaceStrongLight,
+        isDense: true,
+        contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.sm.w, vertical: 14.h),
+        hintStyle: TextStyle(fontFamily: AppFonts.family, fontSize: 14.sp, color: mutedForeground),
+        prefixIconColor: mutedForeground,
+        suffixIconColor: mutedForeground,
+        enabledBorder: inputBorder(input),
+        focusedBorder: inputBorder(isDark ? AppColors.ringDark : AppColors.ringLight, width: 2),
+        errorBorder: inputBorder(error),
+        focusedErrorBorder: inputBorder(error, width: 2),
+        disabledBorder: inputBorder(border),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: isDark ? AppColors.surfaceStrongDark : AppColors.surfaceStrongLight,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.extraLarge.r),
+          side: BorderSide(color: border),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: isDark ? AppColors.surfaceStrongDark : AppColors.surfaceStrongLight,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.extraLarge.r))),
+      ),
+      dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: primary),
+      listTileTheme: ListTileThemeData(
+        iconColor: mutedForeground,
+        textColor: foreground,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium.r)),
+      ),
     );
   }
-
-  static ThemeData lightTheme = ThemeData(
-    fontFamily: AppFonts.family,
-    // Typography: all text sizes and weights.
-    textTheme: AppTypography.lightTextTheme,
-    brightness: Brightness.light,
-    // Semantic colors: primary, surface, text, and error.
-    colorScheme: const ColorScheme.light(
-      primary: AppColors.primaryColor,
-      onPrimary: Colors.white,
-      surface: Colors.white,
-      onSurface: AppColors.black,
-      error: AppColors.red,
-      onError: Colors.white,
-    ),
-    scaffoldBackgroundColor: Colors.white,
-    primaryColor: Colors.white,
-    // Primary buttons.
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        minimumSize: Size(0, 48.h),
-        backgroundColor: AppColors.primaryColor,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: AppColors.hintColor,
-        disabledForegroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium.r),
-        ),
-      ),
-    ),
-    cardColor: Colors.white,
-    // Dialogs and alerts.
-    dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.surfaceLight,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.large.r),
-      ),
-    ),
-    // Bottom sheets.
-    bottomSheetTheme: BottomSheetThemeData(backgroundColor: Colors.white),
-    // Text fields and dropdown inputs.
-    inputDecorationTheme: _inputDecorationTheme(
-      fillColor: AppColors.surfaceLight,
-      hintColor: AppColors.textSecondary,
-    ),
-    // Cards.
-    cardTheme: CardThemeData(
-      color: AppColors.surfaceLight,
-      elevation: 1,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.medium.r),
-      ),
-    ),
-    // App bars.
-    appBarTheme: AppBarTheme(
-      backgroundColor: Colors.white, // ✅ Set AppBar background to white
-      elevation: 4.0,
-      shadowColor: AppColors.black.withValues(alpha: 0.2),
-      iconTheme: const IconThemeData(
-        color: Colors.black,
-      ), // ✅ Ensure icons are visible
-      titleTextStyle: const TextStyle(
-        color: Colors.black,
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-    // Bottom navigation.
-    // Bottom navigation.
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: Colors.white,
-      selectedItemColor: AppColors.buttonColor,
-      unselectedItemColor: AppColors.black,
-      selectedIconTheme: IconThemeData(color: AppColors.buttonColor),
-      unselectedIconTheme: IconThemeData(color: AppColors.black),
-    ),
-  );
-
-  static ThemeData darkTheme = ThemeData(
-    fontFamily: AppFonts.family,
-    // Typography: all text sizes and weights.
-    textTheme: AppTypography.darkTextTheme,
-    brightness: Brightness.dark,
-    // Semantic colors: primary, surface, text, and error.
-    colorScheme: const ColorScheme.dark(
-      primary: AppColors.primaryColor,
-      onPrimary: Colors.white,
-      surface: AppColors.cardDarkModeGround,
-      onSurface: Colors.white,
-      error: AppColors.red,
-      onError: Colors.white,
-    ),
-    scaffoldBackgroundColor: AppColors.lightBlack,
-    primaryColor: Colors.black,
-    // Primary buttons.
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        minimumSize: Size(0, 48.h),
-        backgroundColor: AppColors.primaryColor,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: AppColors.hintColor,
-        disabledForegroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium.r),
-        ),
-      ),
-    ),
-    cardColor: Colors.black54,
-    // Cards.
-    cardTheme: CardThemeData(
-      color: AppColors.surfaceDark,
-      elevation: 1,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.medium.r),
-      ),
-    ),
-    // Dialogs and alerts.
-    dialogTheme: DialogThemeData(
-      backgroundColor: AppColors.surfaceDark,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.large.r),
-      ),
-    ),
-    // Text fields and dropdown inputs.
-    inputDecorationTheme: _inputDecorationTheme(
-      fillColor: AppColors.surfaceDark,
-      hintColor: AppColors.textOnDarkSecondary,
-    ),
-    // App bars.
-    appBarTheme: AppBarTheme(
-      backgroundColor: Colors.black54, // ✅ Dark mode background
-      elevation: 4.0,
-      shadowColor: AppColors.black.withValues(alpha: 0.2),
-      iconTheme: const IconThemeData(color: Colors.white),
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 18.sp,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: Colors.black,
-      selectedItemColor: AppColors.buttonColor,
-      unselectedItemColor: AppColors.white,
-      selectedIconTheme: IconThemeData(color: AppColors.buttonColor),
-      unselectedIconTheme: IconThemeData(color: AppColors.white),
-    ),
-  );
 }
-

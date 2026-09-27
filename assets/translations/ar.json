@@ -6,6 +6,12 @@
     "loginBTN": "تسجيل الدخول",
     "developmentNotice": "نسخة تجريبية"
   },
+  "BNavBar": {
+    "Home": "الرئيسية",
+    "Tasks": "المهام",
+    "Schedule": "الجدول",
+    "Account": "الملف الشخصي"
+  },
   "errors": {
     "noInternet": "لا يوجد اتصال بالإنترنت",
     "sessionExpired": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى",

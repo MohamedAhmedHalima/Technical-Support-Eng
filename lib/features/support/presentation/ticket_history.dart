@@ -8,7 +8,13 @@ import '../../../shared/widgets/app_bar.dart';
 
 class TicketHistory extends StatefulWidget {
   final List<TicketModel> ticketList;
-  const TicketHistory({super.key, required this.ticketList});
+  final bool showAppBar;
+
+  const TicketHistory({
+    super.key,
+    required this.ticketList,
+    this.showAppBar = true,
+  });
 
   @override
   State<TicketHistory> createState() => _TicketHistoryState();
@@ -18,7 +24,9 @@ class _TicketHistoryState extends State<TicketHistory> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: secondAppBar(title: "التذاكر السابقة", context: context),
+      appBar: widget.showAppBar
+          ? secondAppBar(title: "التذاكر السابقة", context: context)
+          : null,
       body: Padding(
         padding: EdgeInsets.all(20.r),
         child: Column(
@@ -65,7 +73,7 @@ class _TicketListState extends State<TicketList> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12.r),
             side: BorderSide(
-              color: Colors.grey.shade300,
+              color: AppColors.border,
               width: 1,
             ),
           ),
@@ -121,4 +129,21 @@ class TicketModel {
     required this.date,
     required this.state,
   });
+
+  static const List<TicketModel> demoTickets = [
+    TicketModel(
+      id: 1,
+      title: 'كيف يمكننى اضافة منشأة ؟',
+      body: 'من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة.',
+      state: 'تم الحل',
+      date: '13/5/2026',
+    ),
+    TicketModel(
+      id: 2,
+      title: 'تحديث بيانات المنشأة',
+      body: 'يرجى مراجعة بيانات المنشأة من الصفحة الشخصية.',
+      state: 'قيد المراجعة',
+      date: '14/5/2026',
+    ),
+  ];
 }

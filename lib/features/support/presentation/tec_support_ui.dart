@@ -10,7 +10,9 @@ import 'package:environment/app/routing/routes.dart';
 import 'package:environment/shared/widgets/app_bar.dart';
 
 class TecSupportUi extends StatefulWidget {
-  const TecSupportUi({super.key});
+  final bool showAppBar;
+
+  const TecSupportUi({super.key, this.showAppBar = true});
 
   @override
   State<TecSupportUi> createState() => _TecSupportUiState();
@@ -39,16 +41,13 @@ class _TecSupportUiState extends State<TecSupportUi> {
       answer: "من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة ",
     ),
   ];
-  final List<TicketModel> ticketList =[
-    TicketModel(id: 1,title: "كيف يمكننى اضافة منشأة ؟",body:"من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة ",state: "تم الحل" ,date: "13/5/2026"  ),
-    TicketModel(id: 1,title: "كيف يمكننى اضافة منشأة ؟",body:"من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة ",state: "تم الحل" ,date: "13/5/2026"  ),
-    TicketModel(id: 1,title: "كيف يمكننى اضافة منشأة ؟",body:"من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة ",state: "تم الحل" ,date: "13/5/2026"  ),
-    TicketModel(id: 1,title: "كيف يمكننى اضافة منشأة ؟",body:"من خلال الذهاب للصفحة الشخصية و من ثم صفحة اضافة منشأة ",state: "تم الحل" ,date: "13/5/2026"  ),
-  ];
+  final List<TicketModel> ticketList = TicketModel.demoTickets;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: secondAppBar(title: "الدعم الفنى", context: context),
+      appBar: widget.showAppBar
+          ? secondAppBar(title: "الدعم الفنى", context: context)
+          : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: 40.h,right: 20.w),
@@ -60,11 +59,11 @@ class _TecSupportUiState extends State<TecSupportUi> {
               pushName(context, Routes.createTicket);
             },
             shape: const CircleBorder(),
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.primary,
             child: Icon(
               Icons.add,
               size: 24.r,
-              color: AppColors.primaryColor,
+              color: AppColors.onPrimary,
             ),
           ),
         ),

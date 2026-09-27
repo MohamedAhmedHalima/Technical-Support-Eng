@@ -92,7 +92,9 @@ class _LoginUiState extends State<LoginUi> {
                     },
                     builder: (context, state) {
                       if (state is ManualSignInLoading) {
-                        return CircularProgressIndicator();
+                        return const CircularProgressIndicator(
+                          color: AppColors.primary,
+                        );
                       } else {
                         return BasicElevatedButton(
                           buttonText: 'LOGIN.loginBTN',

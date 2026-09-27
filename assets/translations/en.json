@@ -6,6 +6,12 @@
     "loginBTN": "Login",
     "developmentNotice": "Development build"
   },
+  "BNavBar": {
+    "Home": "Home",
+    "Tasks": "Tasks",
+    "Schedule": "Schedule",
+    "Account": "Profile"
+  },
   "errors": {
     "noInternet": "No internet connection",
     "sessionExpired": "Your session has expired. Please sign in again.",

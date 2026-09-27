@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:environment/shared/widgets/basic_text.dart';
-import 'package:environment/core/theme/app_colors.dart';
 import 'package:environment/shared/widgets/app_bar.dart';
 
 class SearchPage extends StatefulWidget {
@@ -43,8 +42,9 @@ class _SearchPageState extends State<SearchPage> {
                   child: Column(
                     children: [
                       TabBar(
-                        labelColor: Colors.black,
-                        indicatorColor: AppColors.primaryColor,
+                        labelColor: Theme.of(context).colorScheme.primary,
+                        unselectedLabelColor: Theme.of(context).textTheme.bodyMedium?.color,
+                        indicatorColor: Theme.of(context).colorScheme.primary,
                         tabs: [
                           Tab(text: "اسم المنشأة"),
                         ],

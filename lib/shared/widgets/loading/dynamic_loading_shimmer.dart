@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 
+import 'package:environment/core/theme/app_colors.dart';
+
 
 class DynamicLoadingContainer extends StatelessWidget {
   final double? width;
@@ -24,7 +26,9 @@ class DynamicLoadingContainer extends StatelessWidget {
     return Shimmer(
       duration: const Duration(seconds: 2),
       interval: const Duration(milliseconds: 500),
-      color: Colors.white,
+      color: Theme.of(context).brightness == Brightness.dark
+          ? AppColors.textOnDarkSecondary
+          : AppColors.backgroundLight,
       colorOpacity: 0.4,
       enabled: true,
       direction: const ShimmerDirection.fromLTRB(),
@@ -34,7 +38,9 @@ class DynamicLoadingContainer extends StatelessWidget {
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppColors.surfaceDark
+              : AppColors.primaryContainer,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
       ),

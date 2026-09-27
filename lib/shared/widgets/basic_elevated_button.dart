@@ -54,46 +54,55 @@ class BasicElevatedButton extends StatelessWidget {
           : WidgetStatePropertyAll(textColor),
       shape: needsCustomShape
           ? WidgetStatePropertyAll(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(
-                  (radius ?? AppRadius.medium).r,
-                ),
-                side: borderColor == null
-                    ? BorderSide.none
-                    : BorderSide(color: borderColor!),
-              ),
-            )
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            (radius ?? AppRadius.medium).r,
+          ),
+          side: borderColor == null
+              ? BorderSide.none
+              : BorderSide(color: borderColor!),
+        ),
+      )
           : null,
     );
 
     return SizedBox(
       width: width ?? MediaQuery.of(context).size.width,
-      height: height,
+      height: height??48.h,
       child: ElevatedButton(
-        onPressed: onTap,
-        style: customStyle,
-        child: icons != null
-            ? Icon(
-                icons,
-                color: iconsColor ?? foregroundColor,
-                size: iconSize ?? 20.r,
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  BasicText(
-                    titleText: buttonText!,
-                    type: AppTextType.button,
-                    style: textStyle,
-                    fontSize: fontSize,
-                    color: foregroundColor,
-                  ),
-                  if (asset != null) ...[
-                    SizedBox(width: 8.w),
-                    SvgPicture.asset(asset!, height: 23.h, width: 15.w),
+          onPressed: onTap,
+          style: customStyle,
+          child:Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if(icons != null)
+                Icon(
+                  icons,
+                  color: iconsColor ?? foregroundColor,
+                  size: iconSize ?? 20.r,
+                ),
+              if(buttonText != null&&icons != null)
+                SizedBox(width: 5.w,),
+
+              if(buttonText != null)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    BasicText(
+                      titleText: buttonText!,
+                      type: AppTextType.button,
+                      style: textStyle,
+                      fontSize: fontSize,
+                      color: foregroundColor,
+                    ),
+                    if (asset != null) ...[
+                      SizedBox(width: 8.w),
+                      SvgPicture.asset(asset!, height: 23.h, width: 15.w),
+                    ],
                   ],
-                ],
-              ),
+                ),
+            ],
+          )
       ),
     );
   }

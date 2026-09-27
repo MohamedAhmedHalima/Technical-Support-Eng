@@ -22,7 +22,7 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: secondAppBar(title: 'طلب إجازة', context: context),
+      appBar: secondAppBar(title: 'الإعدادات', context: context),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(20.r),
