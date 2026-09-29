@@ -12,6 +12,75 @@
     "Schedule": "Schedule",
     "Account": "Profile"
   },
+  "tasks": {
+    "searchHint": "Search ticket, clinic, device...",
+    "loadError": "Unable to load tasks.",
+    "filters": {
+      "new": "New",
+      "active": "Active",
+      "waiting": "Waiting",
+      "completed": "Completed"
+    },
+    "stats": {
+      "new": "New",
+      "active": "Active",
+      "waiting": "Waiting",
+      "today": "Today"
+    },
+    "card": {
+      "problem": "PROBLEM"
+    },
+    "details": {
+      "title": "Task Details",
+      "ticket": "Ticket #MT-00125",
+      "clinic": "Al Shifa Clinic",
+      "device": "Candela GentleMax Pro",
+      "branch": "Riyadh Branch",
+      "visitDate": "Today, Sep 20 · 10:30 AM",
+      "visitScheduled": "Visit Scheduled",
+      "nextAction": "NEXT ACTION",
+      "startTrip": "Start Trip",
+      "nextActionHint": "Leave on time to reach the scheduled visit.",
+      "customerProblem": "Customer Problem",
+      "problemTitle": "Laser output drops during treatment",
+      "problemDescription": "Issue occurs after 15–20 minutes of operation. Customer reports reduced output and an intermittent warning tone.",
+      "customerNote": "Customer note: Treatment room 2 is unavailable until repaired.",
+      "spareParts": "Spare Parts",
+      "transportation": "Transportation",
+      "followUp": "Follow-up",
+      "ticketNumber": "Ticket Number",
+      "ticketValue": "#MT-00125",
+      "currentStatus": "Current Status",
+      "serviceType": "Service Type",
+      "correctiveMaintenance": "Corrective Maintenance",
+      "preferredVisit": "Preferred Visit",
+      "clinicBranch": "Clinic & Branch",
+      "clinicBranchValue": "Al Shifa Clinic · Riyadh Branch",
+      "contactPerson": "Contact Person",
+      "contactValue": "Sara Al-Harbi · Operations",
+      "phone": "Phone",
+      "phoneValue": "+966 11 420 7281",
+      "address": "Address",
+      "addressValue": "King Fahd Road, Al Olaya, Riyadh",
+      "deviceLabel": "Device",
+      "model": "Type & Model",
+      "modelValue": "Medical Laser · GMAX-PRO-2022",
+      "serialNumber": "Serial Number",
+      "serialValue": "GMX22-SA-1048",
+      "warranty": "Warranty",
+      "warrantyValue": "Valid until Mar 2027",
+      "stepOne": "01 · Handpiece error",
+      "stepOneValue": "Warning 204 appears intermittently",
+      "stepTwo": "02 · Cooling filter",
+      "stepTwoValue": "Cleaned, issue remained",
+      "tabs": {
+        "information": "Information",
+        "customer": "Customer",
+        "device": "Device",
+        "troubleshooting": "Troubleshooting"
+      }
+    }
+  },
   "errors": {
     "noInternet": "No internet connection",
     "sessionExpired": "Your session has expired. Please sign in again.",

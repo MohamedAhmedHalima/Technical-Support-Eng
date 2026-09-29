@@ -1,4 +1,6 @@
+import 'package:environment/app/routing/routes.dart';
 import 'package:environment/core/theme/app_colors.dart';
+import 'package:environment/core/utils/navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -7,16 +9,16 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/widgets/basic_container_circular_border.dart';
 import '../../../../shared/widgets/basic_elevated_button.dart';
 import '../../../../shared/widgets/basic_text.dart';
-import 'task_helper.dart';
+import '../../data/models/task_model.dart';
 
-class  TaskCard extends StatelessWidget {
+class TaskCard extends StatelessWidget {
   const  TaskCard({required this.task});
-  final  TaskData task;
+  final TaskModel task;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final statusColor = task.statusColor ==  TaskStatus.warning ? Colors.orange.shade800 : Colors.lightBlue.shade700;
+    final statusColor = task.statusTone == TaskStatusTone.warning ? Colors.orange.shade800 : Colors.lightBlue.shade700;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.h),
       child: BasicContainerCircularBorder(
@@ -49,7 +51,7 @@ class  TaskCard extends StatelessWidget {
                     horizontalPadding: 8,
                     verticalPadding: 6,
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      BasicText(titleText: 'PROBLEM', type: AppTextType.caption, fontWeight: FontWeight.w700, color: colors.primary),
+                      BasicText(titleText: 'tasks.card.problem', type: AppTextType.caption, fontWeight: FontWeight.w700, color: colors.primary),
                       SizedBox(height: 3.h),
                       BasicText(titleText: task.problem, type: AppTextType.caption),
                     ]),
@@ -65,7 +67,7 @@ class  TaskCard extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: BasicElevatedButton(
-                onTap: () {},
+                onTap: ()=>pushName(context, Routes.taskDetailsPage),
                 buttonText: task.action,
                 icons: Icons.arrow_back_ios,
                 textColor: task.action == 'Start Trip' ? null: AppColors.black,

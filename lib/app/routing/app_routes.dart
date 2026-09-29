@@ -14,6 +14,7 @@ import 'package:environment/features/support/presentation/ticket_history.dart';
 import 'package:environment/app/navigation/basic_bottom_navigation_bar.dart';
 
 import 'package:environment/features/search/presentation/search_page.dart';
+import 'package:environment/features/task_details/presentation/task_details_page.dart';
 import 'package:environment/shared/widgets/splash_screen.dart';
 import 'routes.dart';
 
@@ -40,6 +41,9 @@ class AppRouter {
 
       case Routes.searchPage:
         return MaterialPageRoute(builder: (_) => SearchPage());
+
+      case Routes.taskDetailsPage:
+        return MaterialPageRoute(builder: (_) => const TaskDetailsPage());
 
       case Routes.loginUi:
         return MaterialPageRoute(builder: (_) => const LoginUi());

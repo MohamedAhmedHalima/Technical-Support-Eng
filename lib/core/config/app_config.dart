@@ -37,7 +37,11 @@ class AppConfig {
     }
   }
 
-  static const String appVersion = '2.6.7';
+  static const String appVersion = '1.0.0';
+
+  /// Keeps feature work independent from the backend while endpoints are built.
+  static bool useMockData = true;
+
   static String get baseUrl {
     switch (environment) {
       case AppEnvironment.staging:

@@ -12,6 +12,75 @@
     "Schedule": "الجدول",
     "Account": "الملف الشخصي"
   },
+  "tasks": {
+    "searchHint": "ابحث برقم التذكرة أو العيادة أو الجهاز...",
+    "loadError": "تعذر تحميل المهام.",
+    "filters": {
+      "new": "جديدة",
+      "active": "نشطة",
+      "waiting": "قيد الانتظار",
+      "completed": "مكتملة"
+    },
+    "stats": {
+      "new": "جديدة",
+      "active": "نشطة",
+      "waiting": "قيد الانتظار",
+      "today": "اليوم"
+    },
+    "card": {
+      "problem": "المشكلة"
+    },
+    "details": {
+      "title": "تفاصيل المهمة",
+      "ticket": "التذكرة #MT-00125",
+      "clinic": "عيادة الشفاء",
+      "device": "Candela GentleMax Pro",
+      "branch": "فرع الرياض",
+      "visitDate": "اليوم، 20 سبتمبر · 10:30 ص",
+      "visitScheduled": "زيارة مجدولة",
+      "nextAction": "الخطوة التالية",
+      "startTrip": "بدء الرحلة",
+      "nextActionHint": "انطلق في الوقت المناسب للوصول إلى الزيارة المجدولة.",
+      "customerProblem": "مشكلة العميل",
+      "problemTitle": "انخفاض خرج الليزر أثناء العلاج",
+      "problemDescription": "تحدث المشكلة بعد 15–20 دقيقة من التشغيل. أفاد العميل بانخفاض الخرج ونغمة تحذير متقطعة.",
+      "customerNote": "ملاحظة العميل: غرفة العلاج 2 غير متاحة حتى الإصلاح.",
+      "spareParts": "قطع الغيار",
+      "transportation": "النقل",
+      "followUp": "متابعة",
+      "ticketNumber": "رقم التذكرة",
+      "ticketValue": "#MT-00125",
+      "currentStatus": "الحالة الحالية",
+      "serviceType": "نوع الخدمة",
+      "correctiveMaintenance": "صيانة تصحيحية",
+      "preferredVisit": "الزيارة المفضلة",
+      "clinicBranch": "العيادة والفرع",
+      "clinicBranchValue": "عيادة الشفاء · فرع الرياض",
+      "contactPerson": "جهة الاتصال",
+      "contactValue": "سارة الحربي · العمليات",
+      "phone": "الهاتف",
+      "phoneValue": "+966 11 420 7281",
+      "address": "العنوان",
+      "addressValue": "طريق الملك فهد، العليا، الرياض",
+      "deviceLabel": "الجهاز",
+      "model": "النوع والموديل",
+      "modelValue": "ليزر طبي · GMAX-PRO-2022",
+      "serialNumber": "الرقم التسلسلي",
+      "serialValue": "GMX22-SA-1048",
+      "warranty": "الضمان",
+      "warrantyValue": "ساري حتى مارس 2027",
+      "stepOne": "01 · خطأ القطعة اليدوية",
+      "stepOneValue": "يظهر التحذير 204 بشكل متقطع",
+      "stepTwo": "02 · فلتر التبريد",
+      "stepTwoValue": "تم التنظيف، والمشكلة مستمرة",
+      "tabs": {
+        "information": "المعلومات",
+        "customer": "العميل",
+        "device": "الجهاز",
+        "troubleshooting": "استكشاف الأعطال"
+      }
+    }
+  },
   "errors": {
     "noInternet": "لا يوجد اتصال بالإنترنت",
     "sessionExpired": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى",

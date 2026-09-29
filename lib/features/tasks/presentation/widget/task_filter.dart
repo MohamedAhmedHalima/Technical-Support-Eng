@@ -5,12 +5,18 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../shared/widgets/basic_container_circular_border.dart';
 import '../../../../shared/widgets/basic_text.dart';
+import '../../data/models/task_model.dart';
 
-class  TaskFilters extends StatelessWidget {
-  const  TaskFilters({required this.filters, required this.selectedIndex, required this.onChanged});
-  final List<String> filters;
-  final int selectedIndex;
-  final ValueChanged<int> onChanged;
+class TaskFilters extends StatelessWidget {
+  const TaskFilters({
+    required this.types,
+    required this.selectedType,
+    required this.onChanged,
+  });
+
+  final List<TaskType> types;
+  final TaskType selectedType;
+  final ValueChanged<TaskType> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +28,12 @@ class  TaskFilters extends StatelessWidget {
       verticalPadding: 2,
       radius: AppRadius.medium,
       child: Row(
-        children: List.generate(filters.length, (index) {
-          final selected = index == selectedIndex;
+        children: List.generate(types.length, (index) {
+          final type = types[index];
+          final selected = type == selectedType;
           return Expanded(
             child: InkWell(
-              onTap: () => onChanged(index),
+              onTap: () => onChanged(type),
               borderRadius: BorderRadius.circular(AppRadius.medium.r),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
@@ -37,7 +44,7 @@ class  TaskFilters extends StatelessWidget {
                   boxShadow: selected ? [BoxShadow(color: colors.onSurface.withValues(alpha: .05), blurRadius: 4)] : null,
                 ),
                 child: BasicText(
-                  titleText: filters[index],
+                  titleText: type.labelKey,
                   type: AppTextType.caption,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   color: selected ? colors.primary : colors.onSurface,
