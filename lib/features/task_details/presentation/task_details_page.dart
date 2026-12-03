@@ -23,13 +23,30 @@ class TaskDetailsPage extends StatelessWidget {
           onPressed: () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.arrow_back),
         ),
-        title: const BasicText(
+        title: BasicText(
           titleText: 'tasks.details.title',
           type: AppTextType.button,
+          fontSize: 18.sp,
           fontWeight: FontWeight.w700,
         ),
         actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_outlined)),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_outlined)),
+              PositionedDirectional(
+                top: 12.h,
+                end: 9.w,
+                child: Container(
+                  width: 13.r,
+                  height: 13.r,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: colors.error, shape: BoxShape.circle),
+                  child: BasicText(titleText: '3', fontSize: 7.sp, fontWeight: FontWeight.w700, color: colors.onError),
+                ),
+              ),
+            ],
+          ),
           Padding(
             padding: EdgeInsetsDirectional.only(end: AppSpacing.md.w),
             child: CircleAvatar(
@@ -65,16 +82,23 @@ class TaskDetailsPage extends StatelessWidget {
           const TaskQuickActions(),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 14.h),
-          child: BasicElevatedButton(
-            onTap: () {},
-            buttonText: 'tasks.details.startTrip',
-            icons: Icons.arrow_forward_ios,
-            iconSize: 18.r,
-            height: 56.h,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardTheme.color,
+          border: Border(top: BorderSide(color: colors.outline)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 14.h),
+            child: BasicElevatedButton(
+              onTap: () {},
+              buttonText: 'tasks.details.startTrip',
+              icons: Icons.arrow_forward_ios,
+              iconSize: 18.r,
+              height: 40.h,
+              fontSize: 18.sp,
+            ),
           ),
         ),
       ),

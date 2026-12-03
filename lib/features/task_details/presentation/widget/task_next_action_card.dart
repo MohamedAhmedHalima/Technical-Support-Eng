@@ -13,20 +13,20 @@ class TaskNextActionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return BasicContainerCircularBorder(
-      color: colors.primaryContainer.withValues(alpha: .55),
-      borderColor: colors.primary.withValues(alpha: .62),
-      radius: AppRadius.medium,
+      color: colors.primaryContainer.withValues(alpha: .72),
+      borderColor: colors.primary.withValues(alpha: .42),
+      radius: AppRadius.large,
       horizontalPadding: 18,
       verticalPadding: 16,
       child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          BasicText(titleText: 'tasks.details.nextAction', type: AppTextType.caption, fontSize: 11.sp, fontWeight: FontWeight.w700, color: colors.primary),
+          BasicText(titleText: 'tasks.details.nextAction', type: AppTextType.caption, fontSize: 14.sp, fontWeight: FontWeight.w700, color: colors.primary),
           SizedBox(height: 7.h),
-          BasicText(titleText: 'tasks.details.startTrip', type: AppTextType.body, fontSize: 16.sp),
+          BasicText(titleText: 'tasks.details.startTrip', type: AppTextType.body, fontSize: 20.sp),
           SizedBox(height: 6.h),
-          BasicText(titleText: 'tasks.details.nextActionHint', type: AppTextType.caption, fontSize: 11.sp),
+          BasicText(titleText: 'tasks.details.nextActionHint', type: AppTextType.caption, fontSize: 14.sp),
         ])),
-        Container(width: 48.r, height: 48.r, decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(AppRadius.medium.r)), child: Icon(Icons.near_me_outlined, color: colors.onPrimary, size: 26.r)),
+        Container(width: 48.r, height: 48.r, decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(AppRadius.large.r)), child: Icon(Icons.near_me_outlined, color: colors.onPrimary, size: 26.r)),
       ]),
     );
   }

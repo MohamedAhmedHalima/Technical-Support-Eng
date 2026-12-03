@@ -12,6 +12,31 @@
     "Schedule": "الجدول",
     "Account": "الملف الشخصي"
   },
+  "home": {
+    "greeting": "صباح الخير، أحمد",
+    "date": "الأحد، 20 سبتمبر",
+    "currentAction": "الإجراء الحالي",
+    "continueInspection": "متابعة الفحص",
+    "currentActionDetails": "مجمع كير بلس الطبي · 03:30 م",
+    "todayPulse": "نبض اليوم",
+    "completedVisits": "1 من 3 زيارات",
+    "visitsLeft": "زيارات متبقية",
+    "urgent": "مهمة عاجلة",
+    "currentVisit": "الزيارة الحالية",
+    "inspectionProgress": "الفحص جارٍ",
+    "currentClinic": "مجمع كير بلس الطبي",
+    "currentDevice": "Mindray BeneVision N22",
+    "currentTime": "اليوم · 03:30 م",
+    "nextVisit": "الزيارة التالية",
+    "nextClinic": "عيادة الشفاء",
+    "nextTime": "10:30 ص",
+    "pendingPart": "طلب قطعة غيار قيد الانتظار",
+    "statistics": {
+      "today": "اليوم",
+      "active": "نشطة",
+      "waiting": "بانتظار"
+    }
+  },
   "tasks": {
     "searchHint": "ابحث برقم التذكرة أو العيادة أو الجهاز...",
     "loadError": "تعذر تحميل المهام.",
@@ -25,7 +50,8 @@
       "new": "جديدة",
       "active": "نشطة",
       "waiting": "قيد الانتظار",
-      "today": "اليوم"
+      "today": "اليوم",
+      "completed": "مكتملة"
     },
     "card": {
       "problem": "المشكلة"
@@ -53,6 +79,12 @@
       "currentStatus": "الحالة الحالية",
       "serviceType": "نوع الخدمة",
       "correctiveMaintenance": "صيانة تصحيحية",
+      "priority": "الأولوية",
+      "high": "عالية",
+      "createdDate": "تاريخ الإنشاء",
+      "createdDateValue": "19 سبتمبر",
+      "sla": "مدة الاستجابة",
+      "slaValue": "متبقي ساعتان",
       "preferredVisit": "الزيارة المفضلة",
       "clinicBranch": "العيادة والفرع",
       "clinicBranchValue": "عيادة الشفاء · فرع الرياض",
@@ -69,6 +101,9 @@
       "serialValue": "GMX22-SA-1048",
       "warranty": "الضمان",
       "warrantyValue": "ساري حتى مارس 2027",
+      "pulseCount": "عدد النبضات",
+      "pulseCountValue": "824,319",
+      "openLocation": "فتح الموقع",
       "stepOne": "01 · خطأ القطعة اليدوية",
       "stepOneValue": "يظهر التحذير 204 بشكل متقطع",
       "stepTwo": "02 · فلتر التبريد",
@@ -77,7 +112,7 @@
         "information": "المعلومات",
         "customer": "العميل",
         "device": "الجهاز",
-        "troubleshooting": "استكشاف الأعطال"
+        "troubleshooting": "الأعطال"
       }
     }
   },

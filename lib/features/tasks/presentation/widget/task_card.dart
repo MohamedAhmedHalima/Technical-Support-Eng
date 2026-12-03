@@ -1,108 +1,189 @@
-import 'package:environment/app/routing/routes.dart';
-import 'package:environment/core/theme/app_colors.dart';
-import 'package:environment/core/utils/navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/widgets/basic_container_circular_border.dart';
-import '../../../../shared/widgets/basic_elevated_button.dart';
-import '../../../../shared/widgets/basic_text.dart';
-import '../../data/models/task_model.dart';
+import 'package:environment/app/routing/routes.dart';
+import 'package:environment/core/theme/app_colors.dart';
+import 'package:environment/core/theme/app_radius.dart';
 
 class TaskCard extends StatelessWidget {
-  const  TaskCard({required this.task});
-  final TaskModel task;
+  const TaskCard({super.key, required this.task});
+
+  final Map<String, String> task;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final statusColor = task.statusTone == TaskStatusTone.warning ? Colors.orange.shade800 : Colors.lightBlue.shade700;
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 5.h),
-      child: BasicContainerCircularBorder(
-        borderColor: colors.primary.withValues(alpha: .62),
-        radius: AppRadius.large,
-        horizontalPadding: 15 ,
-        verticalPadding: 10 ,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                BasicText(titleText: task.id, type: AppTextType.caption, fontWeight: FontWeight.w700, color: colors.primary),
-                const Spacer(),
-                _StatusBadge(label: task.status, color: statusColor),
-              ],
-            ),
-            SizedBox(height: 6.h),
-            BasicText(titleText: task.clinic, type: AppTextType.cardTitle),
-            BasicText(titleText: task.branch, type: AppTextType.caption),
-            SizedBox(height: 8.h),
-            Row(children: [Icon(Icons.build_outlined, size: 16.r, color: colors.onSurface), SizedBox(width: 5.w), Expanded(child: BasicText(titleText: task.device, type: AppTextType.body, fontWeight: FontWeight.w700))]),
-            SizedBox(height: 8.h),
-            Row(
-              children: [
-                Expanded(
-                  child: BasicContainerCircularBorder(
-                    color: colors.secondaryContainer,
-                    borderColor: Colors.transparent,
-                    horizontalPadding: 8,
-                    verticalPadding: 6,
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      BasicText(titleText: 'tasks.card.problem', type: AppTextType.caption, fontWeight: FontWeight.w700, color: colors.primary),
-                      SizedBox(height: 3.h),
-                      BasicText(titleText: task.problem, type: AppTextType.caption),
-                    ]),
+    final isWarning = task['statusTone'] == 'warning';
+    final priorityColor = isWarning ? AppColors.destructiveLight : colors.primaryContainer;
+    final priorityTextColor = isWarning ? const Color(0xFF9D1D1B) : colors.onPrimaryContainer;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => Navigator.of(context).pushNamed(Routes.taskDetailsPage),
+        borderRadius: BorderRadius.circular(AppRadius.large.r),
+        child: Ink(
+          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.large.r),
+            border: Border.all(color: colors.primary.withValues(alpha: .48), width: 1),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      task['id']!,
+                      style: TextStyle(
+                        color: colors.onSurface,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 8.h),
-            Row(children: [Icon(Icons.calendar_today_outlined, size: 13.r, color: colors.onSurfaceVariant), SizedBox(width: 4.w), BasicText(titleText: task.date, type: AppTextType.caption), SizedBox(width: 10.w), Icon(Icons.schedule_outlined, size: 13.r, color: colors.onSurfaceVariant), SizedBox(width: 4.w), BasicText(titleText: task.time, type: AppTextType.caption)]),
-            SizedBox(height: 8.h),
-            Wrap(spacing: 6.w, runSpacing: 6.h, children: [ Tag(label: task.priority, color: statusColor),  Tag(label: task.service, color: colors.primary)]),
-            SizedBox(height: 10.h),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: BasicElevatedButton(
-                onTap: ()=>pushName(context, Routes.taskDetailsPage),
-                buttonText: task.action,
-                icons: Icons.arrow_back_ios,
-                textColor: task.action == 'Start Trip' ? null: AppColors.black,
-                color:task.action == 'Start Trip' ? null: AppColors.secondaryLight,
-                width: task.action == 'Start Trip' ? 138.w : 188.w,
-                height: 30.h,
-                radius: AppRadius.medium,
-                fontSize: 11.sp,
+                  _StatusChip(label: task['status']!),
+                ],
               ),
-            ),
-          ],
+              SizedBox(height: 10.h),
+              Text(
+                task['clinic']!,
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w800,
+                  color: colors.onSurface,
+                ),
+              ),
+              SizedBox(height: 11.h),
+              Row(
+                children: [
+                  Icon(Icons.monitor_heart_outlined, size: 24.r, color: colors.primary),
+                  Container(
+                    height: 23.h,
+                    width: 1.w,
+                    margin: EdgeInsets.symmetric(horizontal: 11.w),
+                    color: colors.outline,
+                  ),
+                  Expanded(
+                    child: Text(
+                      task['device']!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF2D6),
+                  borderRadius: BorderRadius.circular(AppRadius.medium.r),
+                  border: Border(left: BorderSide(color: AppColors.warning, width: 4.w)),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.warning_amber_rounded, size: 23.r, color: AppColors.warning),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text(
+                        task['problem']!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          color: colors.onSurface,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Row(
+                children: [
+                  Icon(Icons.calendar_month_outlined, size: 22.r, color: colors.primary),
+                  SizedBox(width: 10.w),
+                  Text(
+                    '${task['date']}  •  ${task['time']}',
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              Wrap(
+                spacing: 10.w,
+                children: [
+                  _Tag(label: task['priority']!, color: priorityColor.withValues(alpha: .16), textColor: priorityTextColor),
+                  _Tag(label: task['service']!, color: colors.primaryContainer, textColor: colors.onPrimaryContainer),
+                ],
+              ),
+              SizedBox(height: 10.h),
+              Center(
+                child: Icon(Icons.keyboard_arrow_down_rounded, size: 24.r, color: colors.primary),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.label, required this.color});
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({required this.label});
   final String label;
-  final Color color;
+
   @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 4.h),
-    decoration: BoxDecoration(color: color.withValues(alpha: .13), borderRadius: BorderRadius.circular(20.r)),
-    child: BasicText(titleText: label, type: AppTextType.caption, fontSize: 8.sp, fontWeight: FontWeight.w700, color: color),
-  );
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(AppRadius.pill.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 8.r,
+            width: 8.r,
+            decoration: BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+          ),
+          SizedBox(width: 6.w),
+          Text(label, style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: colors.primary)),
+        ],
+      ),
+    );
+  }
 }
-class  Tag extends StatelessWidget {
-  const  Tag({required this.label, required this.color});
+
+class _Tag extends StatelessWidget {
+  const _Tag({required this.label, required this.color, required this.textColor});
   final String label;
   final Color color;
+  final Color textColor;
+
   @override
   Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 4.h),
-    decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(12.r)),
-    child: BasicText(titleText: label, type: AppTextType.caption, fontSize: 8.sp, fontWeight: FontWeight.w700, color: color),
-  );
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppRadius.medium.r)),
+        child: Text(label, style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: textColor)),
+      );
 }

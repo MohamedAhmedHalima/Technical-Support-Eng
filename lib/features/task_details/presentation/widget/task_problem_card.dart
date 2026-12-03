@@ -13,16 +13,22 @@ class TaskProblemCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      decoration: BoxDecoration(color: colors.tertiary.withValues(alpha: .16), borderRadius: BorderRadius.circular(AppRadius.medium.r), border: Border(left: BorderSide(color: Colors.orange.shade700, width: 2))),
+      decoration: BoxDecoration(
+        color: colors.tertiary.withValues(alpha: .24),
+        borderRadius: BorderRadius.circular(AppRadius.large.r),
+        border: BorderDirectional(
+          start: BorderSide(color: Colors.orange.shade700, width: 2),
+        ),
+      ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.warning_amber_rounded, color: Colors.orange.shade700, size: 22.r),
         SizedBox(width: 12.w),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const BasicText(titleText: 'tasks.details.problemTitle', type: AppTextType.caption, fontWeight: FontWeight.w700),
+          BasicText(titleText: 'tasks.details.problemTitle', type: AppTextType.caption, fontSize: 16.sp, fontWeight: FontWeight.w700),
           SizedBox(height: 8.h),
-          BasicText(titleText: 'tasks.details.problemDescription', type: AppTextType.caption, fontSize: 11.sp, maxLines: 3),
+          BasicText(titleText: 'tasks.details.problemDescription', type: AppTextType.caption, fontSize: 14.sp, maxLines: 3),
           SizedBox(height: 10.h),
-          BasicText(titleText: 'tasks.details.customerNote', type: AppTextType.caption, fontSize: 11.sp, maxLines: 2),
+          BasicText(titleText: 'tasks.details.customerNote', type: AppTextType.caption, fontSize: 14.sp, maxLines: 2),
         ])),
       ]),
     );

@@ -11,28 +11,31 @@ class TaskQuickActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Wrap(spacing: 7.w, runSpacing: 7.h, children: [
-      _ActionButton(width: 255.w, icon: Icons.inventory_2_outlined, title: 'tasks.details.spareParts', color: colors.primaryContainer),
-      _ActionButton(width: 255.w, icon: Icons.near_me_outlined, title: 'tasks.details.transportation', color: colors.primaryContainer),
-      _ActionButton(width: 517.w, icon: Icons.calendar_today_outlined, title: 'tasks.details.followUp', color: colors.primaryContainer),
+    return Column(children: [
+      Row(children: [
+        Expanded(child: _ActionButton(icon: Icons.inventory_2_outlined, title: 'tasks.details.spareParts', color: colors.primaryContainer)),
+        SizedBox(width: 10.w),
+        Expanded(child: _ActionButton(icon: Icons.near_me_outlined, title: 'tasks.details.transportation', color: colors.primaryContainer)),
+      ]),
+      SizedBox(height: 10.h),
+      _ActionButton(icon: Icons.calendar_today_outlined, title: 'tasks.details.followUp', color: colors.primaryContainer),
     ]);
   }
 }
 
 class _ActionButton extends StatelessWidget {
-  const _ActionButton({required this.width, required this.icon, required this.title, required this.color});
-  final double width;
+  const _ActionButton({required this.icon, required this.title, required this.color});
   final IconData icon;
   final String title;
   final Color color;
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: width,
-        height: 52.h,
+        width: double.infinity,
+        height: 34.h,
         child: TextButton.icon(
           onPressed: () {},
-          icon: Icon(icon, size: 20.r),
-          label: BasicText(titleText: title, type: AppTextType.caption, fontSize: 12.sp, fontWeight: FontWeight.w700),
+          icon: Icon(icon, size: 15.r),
+          label: BasicText(titleText: title, type: AppTextType.caption, fontSize: 16.sp, fontWeight: FontWeight.w700),
           style: TextButton.styleFrom(backgroundColor: color, foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium.r))),
         ),
       );

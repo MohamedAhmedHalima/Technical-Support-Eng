@@ -1,59 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/widgets/basic_container_circular_border.dart';
-import '../../../../shared/widgets/basic_text.dart';
-import '../../data/models/task_model.dart';
+import 'package:environment/core/theme/app_radius.dart';
+import 'package:environment/shared/widgets/basic_text.dart';
 
-class TaskFilters extends StatelessWidget {
-  const TaskFilters({
-    required this.types,
-    required this.selectedType,
-    required this.onChanged,
+class TaskFilter extends StatelessWidget {
+  const TaskFilter({
+    super.key,
+    required this.selectedFilter,
+    required this.onSelected,
   });
 
-  final List<TaskType> types;
-  final TaskType selectedType;
-  final ValueChanged<TaskType> onChanged;
+  final String selectedFilter;
+  final ValueChanged<String> onSelected;
+
+  static const _filters = [
+    ('newTask', 'tasks.filters.new'),
+    ('active', 'tasks.filters.active'),
+    ('waiting', 'tasks.filters.waiting'),
+    ('completed', 'tasks.filters.completed'),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return BasicContainerCircularBorder(
-      color: colors.secondaryContainer,
-      borderColor: Colors.transparent,
-      horizontalPadding: 2,
-      verticalPadding: 2,
-      radius: AppRadius.medium,
+    return Container(
+      height: 46.h,
+      padding: EdgeInsets.all(4.r),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.large.r),
+        border: Border.all(
+          color: colors.primary.withValues(alpha: .55),
+          width: 1.2,
+        ),
+      ),
       child: Row(
-        children: List.generate(types.length, (index) {
-          final type = types[index];
-          final selected = type == selectedType;
+        children: _filters.map((filter) {
+          final selected = selectedFilter == filter.$1;
           return Expanded(
             child: InkWell(
-              onTap: () => onChanged(type),
-              borderRadius: BorderRadius.circular(AppRadius.medium.r),
+              onTap: () => onSelected(filter.$1),
+              borderRadius: BorderRadius.circular((AppRadius.small).r),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                padding: EdgeInsets.symmetric(vertical: 8.h),
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected ? Theme.of(context).cardTheme.color : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.medium.r),
-                  boxShadow: selected ? [BoxShadow(color: colors.onSurface.withValues(alpha: .05), blurRadius: 4)] : null,
+                  color: selected ? colors.primary : Colors.transparent,
+                  borderRadius: BorderRadius.circular(AppRadius.large.r),
+                  boxShadow: selected
+                      ? [BoxShadow(color: Colors.black.withValues(alpha: .05), blurRadius: 5.r)]
+                      : null,
                 ),
                 child: BasicText(
-                  titleText: type.labelKey,
-                  type: AppTextType.caption,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? colors.primary : colors.onSurface,
+                  titleText: filter.$2,
+                  fontSize: 12.sp,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                  color: selected ? colors.onPrimary : colors.onSurface,
                   textAlign: TextAlign.center,
                 ),
               ),
             ),
           );
-        }),
+        }).toList(),
       ),
     );
   }
