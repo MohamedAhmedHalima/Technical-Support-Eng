@@ -39,6 +39,7 @@
   },
   "tasks": {
     "searchHint": "Search ticket, clinic, device...",
+    "filterTooltip": "Filter tasks",
     "loadError": "Unable to load tasks.",
     "filters": {
       "new": "New",

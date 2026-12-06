@@ -1,4 +1,4 @@
-const taskMock = [
+const _taskMock = [
   {
     'id': '#MT-00125',
     'status': 'Visit Scheduled',
@@ -150,3 +150,80 @@ const taskMock = [
     'type': 'completed',
   },
 ];
+
+List<Map<String, String>> tasksMockFor(String languageCode) =>
+    languageCode == 'ar' ? _arabicTasks : _englishTasks;
+
+final _englishTasks = _localizedTasks(arabic: false);
+final _arabicTasks = _localizedTasks(arabic: true);
+
+List<Map<String, String>> _localizedTasks({required bool arabic}) =>
+    List.unmodifiable(
+      _taskMock.map(
+        (task) => Map<String, String>.unmodifiable({
+          for (final entry in task.entries)
+            entry.key: arabic
+                ? _arabicValue(entry.key, entry.value)
+                : entry.value,
+          'priorityCode': task['priority']!.toLowerCase(),
+        }),
+      ),
+    );
+
+String _arabicValue(String key, String value) {
+  if (key == 'time') {
+    return value.replaceFirst('AM', 'ص').replaceFirst('PM', 'م');
+  }
+  return _arabicLabels[value] ?? value;
+}
+
+const _arabicLabels = {
+  'Visit Scheduled': 'تم تحديد موعد الزيارة',
+  'Inspection In Progress': 'الفحص جارٍ',
+  'New Assignment': 'مهمة جديدة',
+  'Waiting for Parts': 'بانتظار قطع الغيار',
+  'Customer Confirmation': 'بانتظار تأكيد العميل',
+  'Completed': 'مكتملة',
+  'Al Shifa Clinic': 'عيادة الشفاء',
+  'Care Plus Polyclinic': 'مجمع كير بلس الطبي',
+  'Al Noor Medical Center': 'مركز النور الطبي',
+  'Al Hayat Clinic': 'عيادة الحياة',
+  'Riyadh Care Hospital': 'مستشفى رعاية الرياض',
+  'Al Amal Polyclinic': 'مجمع الأمل الطبي',
+  'Saudi German Hospital': 'المستشفى السعودي الألماني',
+  'Al Waha Clinic': 'عيادة الواحة',
+  'Mouwasat Hospital': 'مستشفى المواساة',
+  'Al Safa Medical Center': 'مركز الصفا الطبي',
+  'Riyadh Branch': 'فرع الرياض',
+  'North Riyadh': 'شمال الرياض',
+  'Jeddah Branch': 'فرع جدة',
+  'Dammam Branch': 'فرع الدمام',
+  'Makkah Branch': 'فرع مكة',
+  'Khobar Branch': 'فرع الخبر',
+  'Laser output drops during treatment': 'ينخفض خرج الليزر أثناء العلاج',
+  'ECG signal artifact': 'تشويش في إشارة تخطيط القلب',
+  'Intermittent monitor restart': 'إعادة تشغيل متقطعة لشاشة المراقبة',
+  'Probe connection not detected': 'لم يتم التعرف على اتصال المسبار',
+  'Low pressure alarm': 'إنذار انخفاض الضغط',
+  'Ultrasound image noise': 'تشويش في صورة الموجات فوق الصوتية',
+  'Camera head cable damaged': 'تلف كابل رأس الكاميرا',
+  'Calibration requested': 'مطلوب معايرة الجهاز',
+  'Image preset reset': 'إعادة ضبط إعدادات الصورة المسبقة',
+  'Cooling system inspection': 'فحص نظام التبريد',
+  'Today, Sep 20': 'اليوم، 20 سبتمبر',
+  'Tomorrow, Sep 21': 'غدًا، 21 سبتمبر',
+  'Sep 22': '22 سبتمبر',
+  'Sep 19': '19 سبتمبر',
+  'Corrective Maintenance': 'صيانة تصحيحية',
+  'Preventive Maintenance': 'صيانة وقائية',
+  'Calibration': 'معايرة',
+  'High': 'عالية',
+  'Medium': 'متوسطة',
+  'Low': 'منخفضة',
+  'Follow-up': 'متابعة',
+  'Start Trip': 'بدء الرحلة',
+  'Continue Inspection': 'متابعة الفحص',
+  'Review Task': 'مراجعة المهمة',
+  'View Details': 'عرض التفاصيل',
+  'View Report': 'عرض التقرير',
+};

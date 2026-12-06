@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:environment/app/routing/routes.dart';
 import 'package:environment/core/theme/app_colors.dart';
-import 'package:environment/core/theme/app_radius.dart';
 
 class TaskCard extends StatelessWidget {
   const TaskCard({super.key, required this.task});
@@ -12,130 +11,130 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final isWarning = task['statusTone'] == 'warning';
-    final priorityColor = isWarning ? AppColors.destructiveLight : colors.primaryContainer;
-    final priorityTextColor = isWarning ? const Color(0xFF9D1D1B) : colors.onPrimaryContainer;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final text = theme.textTheme;
+    final radius = BorderRadius.circular(19.r);
+    final warning = AppColors.warningFor(colors.brightness);
+    final highPriority = task['priorityCode'] == 'high';
 
     return Material(
-      color: Colors.transparent,
+      color: Color.alphaBlend(
+        colors.primaryContainer.withValues(alpha: .38),
+        theme.scaffoldBackgroundColor,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: colors.primary.withValues(alpha: .45)),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => Navigator.of(context).pushNamed(Routes.taskDetailsPage),
-        borderRadius: BorderRadius.circular(AppRadius.large.r),
-        child: Ink(
-          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.large.r),
-            border: Border.all(color: colors.primary.withValues(alpha: .48), width: 1),
-          ),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(22.w, 14.w, 16.w, 18.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Text(
                       task['id']!,
-                      style: TextStyle(
+                      style: text.labelLarge?.copyWith(
+                        fontSize: 20.sp,
+                        height: 1.15,
                         color: colors.onSurface,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
-                  _StatusChip(label: task['status']!),
+              //    SizedBox(width: 8.w),
+                  Flexible(
+                    flex: 2,
+                    child: _TaskBadge(
+                      label: task['status']!,
+                      color: colors.primaryContainer,
+                      textColor: colors.onPrimaryContainer,
+                      dotColor: AppColors.successFor(colors.brightness),
+                    ),
+                  ),
                 ],
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 10.w),
               Text(
                 task['clinic']!,
-                style: TextStyle(
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.w800,
+                style: text.titleLarge?.copyWith(
                   color: colors.onSurface,
+                  fontSize: 28.sp,
+                  height: 1.11,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              SizedBox(height: 11.h),
-              Row(
-                children: [
-                  Icon(Icons.monitor_heart_outlined, size: 24.r, color: colors.primary),
-                  Container(
-                    height: 23.h,
-                    width: 1.w,
-                    margin: EdgeInsets.symmetric(horizontal: 11.w),
-                    color: colors.outline,
-                  ),
-                  Expanded(
-                    child: Text(
-                      task['device']!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                  ),
-                ],
+              SizedBox(height: 12.w),
+              _TaskLine(
+                icon: Icons.monitor_heart_outlined,
+                label: task['device']!,
+                showDivider: true,
               ),
-              SizedBox(height: 12.h),
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+              SizedBox(height: 19.w),
+              DecoratedBox(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF2D6),
-                  borderRadius: BorderRadius.circular(AppRadius.medium.r),
-                  border: Border(left: BorderSide(color: AppColors.warning, width: 4.w)),
+                  color: Color.alphaBlend(
+                    colors.tertiary.withValues(alpha: .72),
+                    theme.scaffoldBackgroundColor,
+                  ),
+                  borderRadius: BorderRadius.circular(13.r),
+                  border: BorderDirectional(
+                    start: BorderSide(color: warning, width: 4.w),
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    Icon(Icons.warning_amber_rounded, size: 23.r, color: AppColors.warning),
-                    SizedBox(width: 10.w),
-                    Expanded(
-                      child: Text(
-                        task['problem']!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          height: 1.25,
-                          fontWeight: FontWeight.w700,
-                          color: colors.onSurface,
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.w,
+                  ),
+                  child: _TaskLine(
+                    icon: Icons.warning_amber_rounded,
+                    label: task['problem']!,
+                    iconColor: warning,
+                    weight: FontWeight.w700,
+                  ),
                 ),
               ),
-              SizedBox(height: 12.h),
-              Row(
+              SizedBox(height: 14.w),
+              _TaskLine(
+                icon: Icons.calendar_month_outlined,
+                label: "${task['date']} • ${task['time']}",
+              ),
+              SizedBox(height: 14.w),
+              Wrap(
+                spacing: 14.w,
+                runSpacing: 12.w,
                 children: [
-                  Icon(Icons.calendar_month_outlined, size: 22.r, color: colors.primary),
-                  SizedBox(width: 10.w),
-                  Text(
-                    '${task['date']}  •  ${task['time']}',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                      color: colors.onSurface,
-                    ),
+                  _TaskBadge(
+                    label: task['priority']!,
+                    color: highPriority
+                        ? colors.error.withValues(alpha: .16)
+                        : colors.primaryContainer,
+                    textColor: highPriority
+                        ? colors.error
+                        : colors.onPrimaryContainer,
+                  ),
+                  _TaskBadge(
+                    label: task['service']!,
+                    color: colors.primaryContainer,
+                    textColor: colors.onPrimaryContainer,
                   ),
                 ],
               ),
-              SizedBox(height: 12.h),
-              Wrap(
-                spacing: 10.w,
-                children: [
-                  _Tag(label: task['priority']!, color: priorityColor.withValues(alpha: .16), textColor: priorityTextColor),
-                  _Tag(label: task['service']!, color: colors.primaryContainer, textColor: colors.onPrimaryContainer),
-                ],
-              ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 12.w),
               Center(
-                child: Icon(Icons.keyboard_arrow_down_rounded, size: 24.r, color: colors.primary),
+                child: Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  size: 28.r,
+                  color: colors.primary,
+                ),
               ),
             ],
           ),
@@ -145,45 +144,93 @@ class TaskCard extends StatelessWidget {
   }
 }
 
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.label});
+class _TaskLine extends StatelessWidget {
+  const _TaskLine({
+    required this.icon,
+    required this.label,
+    this.iconColor,
+    this.weight,
+    this.showDivider = false,
+  });
+
+  final IconData icon;
   final String label;
+  final Color? iconColor;
+  final FontWeight? weight;
+  final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: colors.primaryContainer,
-        borderRadius: BorderRadius.circular(AppRadius.pill.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(icon, size: 28.r, color: iconColor ?? theme.colorScheme.primary),
+        if (showDivider)
           Container(
-            height: 8.r,
-            width: 8.r,
-            decoration: BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
+            width: 1,
+            height: 28.w,
+            margin: EdgeInsets.symmetric(horizontal: 22.w),
+            color: theme.colorScheme.outline,
+          )
+        else
+          SizedBox(width: 18.w),
+        Expanded(
+          child: Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurface,
+              fontWeight: weight,
+              fontSize: 20.sp,
+              height: 1.2,
+            ),
           ),
-          SizedBox(width: 6.w),
-          Text(label, style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: colors.primary)),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-class _Tag extends StatelessWidget {
-  const _Tag({required this.label, required this.color, required this.textColor});
+class _TaskBadge extends StatelessWidget {
+  const _TaskBadge({
+    required this.label,
+    required this.color,
+    required this.textColor,
+    this.dotColor,
+  });
+
   final String label;
   final Color color;
   final Color textColor;
+  final Color? dotColor;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppRadius.medium.r)),
-        child: Text(label, style: TextStyle(fontSize: 11.sp, fontWeight: FontWeight.w700, color: textColor)),
-      );
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(13.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (dotColor != null) ...[
+            Icon(Icons.circle, size: 8.r, color: dotColor),
+            SizedBox(width: 6.w),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: textColor,
+                fontWeight: FontWeight.w700,
+                fontSize: 17.sp,
+                height: 1.15,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

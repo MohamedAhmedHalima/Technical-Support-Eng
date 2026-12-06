@@ -1,16 +1,30 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:environment/core/theme/app_radius.dart';
+import 'package:environment/shared/widgets/basic_text.dart';
+
+import 'task_filter.dart';
 
 class TaskSearchField extends StatelessWidget {
-  const TaskSearchField({super.key, required this.onChanged});
+  const TaskSearchField({
+    super.key,
+    required this.onChanged,
+    required this.selectedFilter,
+    required this.onFilterSelected,
+  });
 
   final ValueChanged<String> onChanged;
+  final String selectedFilter;
+  final ValueChanged<String> onFilterSelected;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final fill = colors.primaryContainer.withValues(alpha: .35);
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppRadius.large.r),
       borderSide: BorderSide(
@@ -22,47 +36,66 @@ class TaskSearchField extends StatelessWidget {
       children: [
         Expanded(
           child: SizedBox(
-            height: 50.h,
+            height: 57.w,
             child: TextField(
               onChanged: onChanged,
-              style: TextStyle(fontSize: 14.sp),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSurface,
+                fontSize: 20.sp,
+                height: 1.2,
+              ),
+              textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search ticket, clinic, device...',
-                hintStyle: TextStyle(
+                hintText: context.tr('tasks.searchHint'),
+                hintStyle: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
-                  fontSize: 13.sp,
+                  fontSize: 20.sp,
                 ),
                 prefixIcon: Icon(
                   Icons.search_rounded,
-                  size: 24.r,
+                  size: 30.r,
                   color: colors.primary,
                 ),
                 filled: true,
-                fillColor: colors.surface,
-                contentPadding: EdgeInsets.symmetric(vertical: 12.h),
+                fillColor: fill,
+                contentPadding: EdgeInsets.symmetric(vertical: 8.w),
                 border: border,
                 enabledBorder: border,
-                focusedBorder: border,
+                focusedBorder: border.copyWith(
+                  borderSide: BorderSide(color: colors.primary, width: 2),
+                ),
               ),
             ),
           ),
         ),
-        SizedBox(width: 12.w),
+        SizedBox(width: 15.w),
         Container(
-          height: 50.h,
-          width: 54.w,
+          height: 57.w,
+          width: 62.w,
           decoration: BoxDecoration(
-            color: colors.surface,
+            color: fill,
             borderRadius: BorderRadius.circular(AppRadius.large.r),
             border: Border.all(
               color: colors.primary.withValues(alpha: .6),
               width: 1.2,
             ),
           ),
-          child: Icon(
-            Icons.filter_list_rounded,
-            size: 24.r,
-            color: colors.primary,
+          child: PopupMenuButton<String>(
+            tooltip: context.tr('tasks.filterTooltip'),
+            initialValue: selectedFilter,
+            onSelected: onFilterSelected,
+            icon: Icon(
+              Icons.filter_alt_outlined,
+              size: 30.r,
+              color: colors.primary,
+            ),
+            itemBuilder: (context) => [
+              for (final (value, label) in TaskFilter.options)
+                PopupMenuItem(
+                  value: value,
+                  child: BasicText(titleText: label),
+                ),
+            ],
           ),
         ),
       ],

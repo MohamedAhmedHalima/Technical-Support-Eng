@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:environment/core/theme/app_radius.dart';
 import 'package:environment/shared/widgets/basic_text.dart';
 
 class TaskFilter extends StatelessWidget {
@@ -14,7 +13,7 @@ class TaskFilter extends StatelessWidget {
   final String selectedFilter;
   final ValueChanged<String> onSelected;
 
-  static const _filters = [
+  static const options = [
     ('newTask', 'tasks.filters.new'),
     ('active', 'tasks.filters.active'),
     ('waiting', 'tasks.filters.waiting'),
@@ -25,39 +24,47 @@ class TaskFilter extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Container(
-      height: 46.h,
-      padding: EdgeInsets.all(4.r),
+      constraints: BoxConstraints(minHeight: 57.w),
+      padding: EdgeInsets.all(3.w),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.large.r),
+        color: colors.primaryContainer.withValues(alpha: .35),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: colors.primary.withValues(alpha: .55),
           width: 1.2,
         ),
       ),
       child: Row(
-        children: _filters.map((filter) {
+        children: options.map((filter) {
           final selected = selectedFilter == filter.$1;
           return Expanded(
             child: InkWell(
               onTap: () => onSelected(filter.$1),
-              borderRadius: BorderRadius.circular((AppRadius.small).r),
+              borderRadius: BorderRadius.circular(20.r),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(vertical: 12.w, horizontal: 2.w),
                 decoration: BoxDecoration(
                   color: selected ? colors.primary : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.large.r),
+                  borderRadius: BorderRadius.circular(20.r),
                   boxShadow: selected
-                      ? [BoxShadow(color: Colors.black.withValues(alpha: .05), blurRadius: 5.r)]
+                      ? [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: .05),
+                            blurRadius: 5.r,
+                          ),
+                        ]
                       : null,
                 ),
                 child: BasicText(
                   titleText: filter.$2,
-                  fontSize: 12.sp,
+                  fontSize: 19.sp,
+                  style: const TextStyle(height: 1.2),
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                   color: selected ? colors.onPrimary : colors.onSurface,
                   textAlign: TextAlign.center,
+                  overflow: TextOverflow.visible,
                 ),
               ),
             ),

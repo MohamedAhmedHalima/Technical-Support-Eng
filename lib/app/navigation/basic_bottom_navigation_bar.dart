@@ -43,7 +43,12 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
     ),
   ];
 
-  static const _pages = [HomePage(), TasksPage(), SchedulePage(), ProfilePage()];
+  static const _pages = [
+    HomePage(),
+    TasksPage(),
+    SchedulePage(),
+    ProfilePage(),
+  ];
 
   @override
   void initState() {
@@ -65,8 +70,12 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: widget.appBar ??MainAppBar(title: _destinations[_selectedIndex].labelKey,),
+     return Scaffold(
+      appBar:
+          widget.appBar ??
+          MainAppBar(
+            title: _destinations[_selectedIndex].labelKey,
+          ),
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
@@ -76,26 +85,32 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
     );
   }
 
-
-  Widget _buildBottomNavigation(BuildContext context) {
+  Widget _buildBottomNavigation(BuildContext context ) {
     final colors = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
       child: Container(
-        height: 64.h,
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+        height:   94.w ,
+        padding: EdgeInsets.symmetric(
+          horizontal: 10.w,
+          vertical:  9.w  ,
+        ),
         decoration: BoxDecoration(
-          color: Theme.of(context).cardTheme.color,
+          color:  Theme.of(context).scaffoldBackgroundColor
+               ,
           border: Border(top: BorderSide(color: colors.outline)),
         ),
         child: Row(
           children: List.generate(
             _destinations.length,
             (index) => Expanded(
-              child: _NavigationItem(
-                destination: _destinations[index],
-                selected: _selectedIndex == index,
-                onTap: () => _selectPage(index),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal:  7.w  ),
+                child: _NavigationItem(
+                   destination: _destinations[index],
+                  selected: _selectedIndex == index,
+                  onTap: () => _selectPage(index),
+                ),
               ),
             ),
           ),
@@ -119,36 +134,41 @@ class _NavigationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final color = selected ? colors.primary : colors.onSurfaceVariant;
+    final color =   (selected ? colors.onPrimary : colors.onSurface);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.medium.r),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(vertical: 5.h),
+        padding: EdgeInsets.symmetric(vertical: 4.w  ),
         decoration: BoxDecoration(
-          color: selected ? colors.primaryContainer : Colors.transparent,
+          color: selected
+              ? (  colors.primary  )
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.medium.r),
         ),
         child: SizedBox(
-          height: 50.h,
+          height:  65.w  ,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-            Icon(
-              selected ? destination.selectedIcon : destination.icon,
-              color: color,
-              size: 19.r,
-            ),
-            SizedBox(height: 2.h),
-            BasicText(
-              titleText: destination.labelKey,
-              fontFamily: AppFonts.family,
-              fontSize: 10.sp,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: color,
-              textAlign: TextAlign.center,
-            ),
+              Icon(
+                selected
+                    ? destination.selectedIcon
+                    : destination.icon,
+                color: color,
+                size:  29.r  ,
+              ),
+              SizedBox(height: 4.w ),
+              BasicText(
+                titleText: destination.labelKey,
+                fontFamily:   null  ,
+                fontSize:   17.sp  ,
+                style:   const TextStyle(height: 1.2) ,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: color,
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
