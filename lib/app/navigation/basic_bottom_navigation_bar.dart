@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:environment/core/theme/app_fonts.dart';
 import 'package:environment/core/theme/app_radius.dart';
+import 'package:environment/app/routing/routes.dart';
 import 'package:environment/features/home/presentation/home_page.dart';
 import 'package:environment/features/profile/presentation/profile_page.dart';
 import 'package:environment/features/schedule/presentation/schedule_page.dart';
@@ -70,11 +70,13 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
-     return Scaffold(
+    return Scaffold(
       appBar:
           widget.appBar ??
           MainAppBar(
             title: _destinations[_selectedIndex].labelKey,
+            onSupport: () => Navigator.pushNamed(context, Routes.tecSupportUi),
+            onNotifications: () => ProfilePage.showNotifications(context),
           ),
       body: PageView(
         controller: _pageController,
@@ -85,19 +87,15 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
     );
   }
 
-  Widget _buildBottomNavigation(BuildContext context ) {
+  Widget _buildBottomNavigation(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
       child: Container(
-        height:   94.w ,
-        padding: EdgeInsets.symmetric(
-          horizontal: 10.w,
-          vertical:  9.w  ,
-        ),
+        height: 94.w,
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.w),
         decoration: BoxDecoration(
-          color:  Theme.of(context).scaffoldBackgroundColor
-               ,
+          color: Theme.of(context).scaffoldBackgroundColor,
           border: Border(top: BorderSide(color: colors.outline)),
         ),
         child: Row(
@@ -105,9 +103,9 @@ class _BasicBottomNavigationBarState extends State<BasicBottomNavigationBar> {
             _destinations.length,
             (index) => Expanded(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal:  7.w  ),
+                padding: EdgeInsets.symmetric(horizontal: 7.w),
                 child: _NavigationItem(
-                   destination: _destinations[index],
+                  destination: _destinations[index],
                   selected: _selectedIndex == index,
                   onTap: () => _selectPage(index),
                 ),
@@ -134,37 +132,34 @@ class _NavigationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final color =   (selected ? colors.onPrimary : colors.onSurface);
+    final color = selected ? colors.onPrimary : colors.onSurface;
+    final radius = BorderRadius.circular(AppRadius.medium.r);
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.medium.r),
+      borderRadius: radius,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(vertical: 4.w  ),
+        padding: EdgeInsets.symmetric(vertical: 4.w),
         decoration: BoxDecoration(
-          color: selected
-              ? (  colors.primary  )
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(AppRadius.medium.r),
+          color: selected ? (colors.primary) : Colors.transparent,
+          borderRadius: radius,
         ),
         child: SizedBox(
-          height:  65.w  ,
+          height: 65.w,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                selected
-                    ? destination.selectedIcon
-                    : destination.icon,
+                selected ? destination.selectedIcon : destination.icon,
                 color: color,
-                size:  29.r  ,
+                size: 29.r,
               ),
-              SizedBox(height: 4.w ),
+              SizedBox(height: 4.w),
               BasicText(
                 titleText: destination.labelKey,
-                fontFamily:   null  ,
-                fontSize:   17.sp  ,
-                style:   const TextStyle(height: 1.2) ,
+                fontFamily: null,
+                fontSize: 17.sp,
+                style: const TextStyle(height: 1.2),
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: color,
                 textAlign: TextAlign.center,

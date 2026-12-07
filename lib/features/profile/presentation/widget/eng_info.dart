@@ -1,46 +1,100 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/theme/app_typography.dart';
-import '../../../../shared/widgets/basic_container_circular_border.dart';
-import '../../../../shared/widgets/basic_text.dart';
+import 'package:environment/shared/widgets/basic_text.dart';
+import '../../data/mock/profile_mock.dart';
 
 class EngInfo extends StatelessWidget {
-  const EngInfo({super.key, this.colors});
-  final colors;
+  const EngInfo({super.key});
+
   @override
-  Widget build(BuildContext context, ) {
-    return Column(
-      children: [
-        Center(child: CircleAvatar(radius: 39.r, backgroundColor: colors.primaryContainer, child: Icon(Icons.engineering_outlined, size: 38.r, color: colors.primary))),
-        SizedBox(height: 10.h),
-        const BasicText(titleText: 'أحمد القحطاني', type: AppTextType.sectionTitle, textAlign: TextAlign.center),
-        SizedBox(height: 3.h),
-        BasicText(titleText: 'مهندس صيانة أول', textAlign: TextAlign.center, color: colors.onSurfaceVariant),
-        SizedBox(height: 22.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            const BasicText(titleText: 'بيانات المهندس', type: AppTextType.sectionTitle),
-          ],
-        ),
-        SizedBox(height: 9.h),
-        BasicContainerCircularBorder(child: Column(children: const [
-          _InfoRow(icon: Icons.badge_outlined, label: 'الرقم الوظيفي', value: 'ENG-0482'),
-          Divider(),
-          _InfoRow(icon: Icons.phone_outlined, label: 'الهاتف', value: '050 123 4567'),
-          Divider(),
-          _InfoRow(icon: Icons.mail_outline, label: 'البريد الإلكتروني', value: 'ahmed@support.sa'),
-          Divider(),
-          _InfoRow(icon: Icons.location_on_outlined, label: 'نطاق الخدمة', value: 'الرياض الوسطى والشمال'),
-        ])),
-      ],
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 21.w),
+      decoration: BoxDecoration(
+        color: colors.secondary,
+        border: Border.all(color: colors.primary.withValues(alpha: .75)),
+        borderRadius: BorderRadius.circular(17.r),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 52.w,
+            backgroundColor: colors.primary,
+            foregroundColor: colors.onPrimary,
+            child: Text(
+              ProfileMock.initials,
+              style: TextStyle(fontSize: 40.sp, fontWeight: FontWeight.w700),
+            ),
+          ),
+          Container(
+            width: 1,
+            height: 126.w,
+            color: colors.primary,
+            margin: EdgeInsetsDirectional.only(start: 17.w, end: 21.w),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BasicText(
+                  titleText: 'profile.name',
+                  fontSize: 29.sp,
+                  fontWeight: FontWeight.w800,
+                  color: colors.onSurface,
+                  overflow: TextOverflow.visible,
+                ),
+                BasicText(
+                  titleText: 'profile.role',
+                  fontSize: 20.sp,
+                  color: colors.onSurface,
+                  overflow: TextOverflow.visible,
+                ),
+                Text(
+                  ProfileMock.employeeId,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(fontSize: 18.sp, color: colors.onSurface),
+                ),
+                SizedBox(height: 8.w),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 5.w,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.scaffoldBackgroundColor,
+                    borderRadius: BorderRadius.circular(30.r),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 12.r,
+                        height: 12.r,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF27BC4D),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: BasicText(
+                          titleText: 'profile.available',
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
-}
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.label, required this.value});
-  final IconData icon; final String label, value;
-  @override
-  Widget build(BuildContext context) => ListTile(leading: Icon(icon, color: Theme.of(context).colorScheme.primary), title: Text(label), subtitle: Text(value));
 }

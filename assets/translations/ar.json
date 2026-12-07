@@ -37,6 +37,38 @@
       "waiting": "بانتظار"
     }
   },
+  "profile": {
+    "name": "أحمد الحربي",
+    "role": "مهندس خدمة ميدانية",
+    "available": "متاح",
+    "workSummary": "ملخص العمل",
+    "totalVisits": "إجمالي الزيارات",
+    "completedTasks": "المهام المكتملة",
+    "thisMonth": "هذا الشهر",
+    "account": "الحساب",
+    "personalInformation": "المعلومات الشخصية",
+    "workPreferences": "تفضيلات العمل",
+    "notifications": "الإشعارات",
+    "notificationsUnavailable": "الإشعارات غير متاحة حاليًا.",
+    "language": "اللغة",
+    "signOut": "تسجيل الخروج",
+    "signOutConfirmation": "هل تريد تسجيل الخروج؟",
+    "cancel": "إلغاء",
+    "darkMode": "الوضع الداكن",
+    "support": "الدعم الفني",
+    "location": "الرياض، المملكة العربية السعودية"
+  },
+  "schedule": {
+    "today": "اليوم",
+    "oneVisit": "زيارة واحدة مجدولة",
+    "visitCount": "الزيارات المجدولة: {}",
+    "preventiveMaintenance": "صيانة وقائية",
+    "visitScheduled": "زيارة مجدولة",
+    "inspectionInProgress": "الفحص جارٍ",
+    "visits": "الزيارات المجدولة",
+    "dayVisits": "زيارات اليوم",
+    "noVisits": "لا توجد إسنادات في هذا اليوم."
+  },
   "tasks": {
     "filterTooltip": "تصفية المهام",
     "searchHint": "ابحث برقم التذكرة أو العيادة أو الجهاز...",

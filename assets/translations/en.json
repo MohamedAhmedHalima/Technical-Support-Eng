@@ -37,6 +37,38 @@
       "waiting": "Waiting"
     }
   },
+  "profile": {
+    "name": "Ahmed Al-Harbi",
+    "role": "Field Service Engineer",
+    "available": "Available",
+    "workSummary": "Work Summary",
+    "totalVisits": "Total Visits",
+    "completedTasks": "Completed Tasks",
+    "thisMonth": "This Month",
+    "account": "Account",
+    "personalInformation": "Personal Information",
+    "workPreferences": "Work Preferences",
+    "notifications": "Notifications",
+    "notificationsUnavailable": "Notifications are not available yet.",
+    "language": "Language",
+    "signOut": "Sign out",
+    "signOutConfirmation": "Do you want to sign out?",
+    "cancel": "Cancel",
+    "darkMode": "Dark mode",
+    "support": "Support",
+    "location": "Riyadh, Saudi Arabia"
+  },
+  "schedule": {
+    "today": "Today",
+    "oneVisit": "1 visit scheduled",
+    "visitCount": "{} visits scheduled",
+    "preventiveMaintenance": "Preventive Maintenance",
+    "visitScheduled": "Visit Scheduled",
+    "inspectionInProgress": "Inspection in Progress",
+    "visits": "Scheduled visits",
+    "dayVisits": "Day visits",
+    "noVisits": "No assignments for this day."
+  },
   "tasks": {
     "searchHint": "Search ticket, clinic, device...",
     "filterTooltip": "Filter tasks",

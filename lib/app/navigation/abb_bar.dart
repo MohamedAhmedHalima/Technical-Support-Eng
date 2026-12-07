@@ -7,44 +7,52 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../shared/widgets/basic_text.dart';
 
-class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
+class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const MainAppBar({
+    super.key,
+    this.title,
+    this.onSupport,
+    this.onNotifications,
+  });
+
   final String? title;
-  const MainAppBar({super.key, this.title,});
+  final VoidCallback? onSupport;
+  final VoidCallback? onNotifications;
 
   @override
-  Size get preferredSize => Size.fromHeight( 79.w);
+  Size get preferredSize => Size.fromHeight(79.w);
 
-  @override
-  State<MainAppBar> createState() => _MainAppBarState();
-}
-
-class _MainAppBarState extends State<MainAppBar> {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final colors = Theme.of(context).colorScheme;
     final isArabic = context.locale.languageCode == 'ar';
     final nextLocale = Locale(isArabic ? 'en' : 'ar');
+    final supportIcon = Icon(
+      Icons.support_agent_outlined,
+      color: colors.onSurface,
+      size: 32.r,
+    );
 
     return AppBar(
-      toolbarHeight:  79.w,
-      centerTitle:true ,
+      toolbarHeight: preferredSize.height,
+      centerTitle: true,
       title: BasicText(
-        titleText: widget.title ?? "",
+        titleText: title ?? '',
         type: AppTextType.button,
-        fontSize:  25.sp,
+        fontSize: 25.sp,
         fontWeight: FontWeight.w700,
       ),
       leadingWidth: 88.w,
       leading: Padding(
         padding: EdgeInsetsDirectional.only(start: AppSpacing.md.w),
         child: Center(
-          child:  Icon(
-                  Icons.support_agent_outlined,
-                  color: colors.onSurface,
-                  size: 32.r,
-                )
-
+          child: onSupport == null
+              ? supportIcon
+              : IconButton(
+                  onPressed: onSupport,
+                  tooltip: 'profile.support'.tr(),
+                  icon: supportIcon,
+                ),
         ),
       ),
       actions: [
@@ -66,25 +74,24 @@ class _MainAppBarState extends State<MainAppBar> {
           clipBehavior: Clip.none,
           children: [
             IconButton(
-              onPressed: () {},
-              icon: Icon(
-                Icons.notifications_none_outlined,
-                size:  29.r  ,
-              ),
-              tooltip: 'الإشعارات',
+              onPressed: onNotifications,
+              icon: Icon(Icons.notifications_none_outlined, size: 29.r),
+              tooltip: 'profile.notifications'.tr(),
             ),
             PositionedDirectional(
               top: 14.h,
               end: 10.w,
-              child: Container(
-                width: 7.r,
-                height: 7.r,
-                decoration: BoxDecoration(
-                  color: colors.error,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                    width: 1.5,
+              child: IgnorePointer(
+                child: Container(
+                  width: 7.r,
+                  height: 7.r,
+                  decoration: BoxDecoration(
+                    color: colors.error,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      width: 1.5,
+                    ),
                   ),
                 ),
               ),
@@ -95,11 +102,11 @@ class _MainAppBarState extends State<MainAppBar> {
           padding: EdgeInsetsDirectional.only(end: AppSpacing.md.w),
           child: Center(
             child: CircleAvatar(
-              radius:   22.r  ,
+              radius: 22.r,
               backgroundColor: colors.primaryContainer,
               child: BasicText(
                 titleText: 'AA',
-                fontSize:    17.sp ,
+                fontSize: 17.sp,
                 fontWeight: FontWeight.w700,
                 color: colors.primary,
               ),
